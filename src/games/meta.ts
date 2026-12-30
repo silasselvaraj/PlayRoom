@@ -42,6 +42,14 @@ export const GAME_META: Record<string, GameMeta> = {
   lightshift: game('Lightshift', 'original', 'Medium', 12, ['#0a0f1f', '#ffe66b'], 'Turn mirrors until the beam lands on your crystal.'),
   'island-wars': game('Island Wars', 'original', 'Medium', 15, ['#12506e', '#f0d692'], 'Cross bridges and conquer the archipelago.'),
   'memory-heist': game('Memory Heist', 'original', 'Medium', 12, ['#3d0f22', '#d9b45a'], 'Remember the loot, scramble the cases, steal the haul.'),
+  'nine-mens-morris': game("Nine Men's Morris", 'classic', 'Medium', 10, ['#5d4c40', '#f3e6d2'], 'Line up mills and pick off their pieces on an ancient board.'),
+  'ultimate-tic-tac-toe': game('Ultimate Tic-Tac-Toe', 'classic', 'Medium', 8, ['#24305e', '#ffc94a'], 'Nine boards in one. Your square picks where they play next.'),
+  dominoes: game('Dominoes', 'classic', 'Easy', 8, ['#7c2f2a', '#fbf4e4'], 'Match the ends and be first to empty your hand.'),
+  'crazy-eights': game('Crazy Eights', 'classic', 'Easy', 5, ['#4b2f96', '#fffdf7'], 'Follow suit or rank, and change the game with an eight.'),
+  pig: game('Pig', 'classic', 'Easy', 5, ['#ee8f9f', '#4a1522'], 'Push your luck with one die. Roll a one and lose the lot.'),
+  'thin-ice': game('Thin Ice', 'original', 'Medium', 5, ['#0f3554', '#c5ecfb'], 'Step, crack a tile, and leave your rival nowhere to stand.'),
+  lighthouse: game('Lighthouse', 'original', 'Medium', 8, ['#1c2745', '#ffe08a'], 'Sweep beams through the fog and pin down three hidden boats.'),
+  'secret-auction': game('Secret Auction', 'original', 'Medium', 6, ['#123b33', '#d9b45a'], 'Sealed bids, one purse, nine treasures.'),
 };
 
 export const FEATURED = ['hex-clash', 'memory-heist', 'chess'];

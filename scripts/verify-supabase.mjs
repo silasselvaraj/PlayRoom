@@ -44,7 +44,7 @@ async function run() {
   const id = signIn.data.user.id;
 
   const catalog = await client.from('game_catalog').select('id');
-  step('7. database setup is applied (23 games)', catalog.data?.length === 23,
+  step('7. database setup is applied (31 games)', catalog.data?.length === 31,
     catalog.error?.message ?? 'Run supabase/setup.sql in the SQL Editor.');
 
   const username = `verify_${Math.random().toString(36).slice(2, 9)}`;

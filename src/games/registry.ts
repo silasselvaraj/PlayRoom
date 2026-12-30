@@ -77,4 +77,29 @@ export const GAME_UIS: Record<string, GameUi> = {
   'memory-heist': {
     Board: lazy(() => import('./memory-heist/MemoryHeistBoard')),
   },
+  'nine-mens-morris': {
+    Board: lazy(() => import('./nine-mens-morris/MorrisBoard')),
+  },
+  'ultimate-tic-tac-toe': {
+    Board: lazy(() => import('./ultimate-tic-tac-toe/UltimateBoard')),
+  },
+  'dominoes': {
+    Board: lazy(() => import('./dominoes/DominoesBoard')),
+  },
+  'crazy-eights': {
+    Board: lazy(() => import('./crazy-eights/CrazyEightsBoard')),
+  },
+  'pig': {
+    Board: lazy(() => import('./pig/PigBoard')),
+    options: [{ key: 'target', label: 'Play to', choices: [{ value: 100, label: '100' }, { value: 50, label: '50' }] }],
+  },
+  'thin-ice': {
+    Board: lazy(() => import('./thin-ice/ThinIceBoard')),
+  },
+  'lighthouse': {
+    Board: lazy(() => import('./lighthouse/LighthouseBoard')),
+  },
+  'secret-auction': {
+    Board: lazy(() => import('./secret-auction/SecretAuctionBoard')),
+  },
 };

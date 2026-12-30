@@ -1,0 +1,14 @@
+/* A loud, bright card table. */
+.table { width: min(100%, 34rem); margin-inline: auto; padding: 16px; border-radius: 24px; background: radial-gradient(circle at 50% 30%, #6a45c4, #2e1d63); color: #f4eeff; text-align: center; box-shadow: var(--shadow-lg); }
+.middle { display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 12px; }
+.card { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; width: 52px; height: 76px; border-radius: 8px; background: #fffdf7; color: #1d2244; font-size: 1.15rem; box-shadow: 0 3px 8px rgb(0 0 0 / 35%); }
+.card span { font-size: 1.6rem; line-height: 1; }
+.red { color: #c92f3b; }
+.hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.pick { padding: 0; border: 3px solid transparent; border-radius: 11px; background: none; cursor: pointer; }
+.pick:not(:disabled) { border-color: #ffd66b; }
+.pick:disabled { opacity: 0.6; cursor: default; }
+.picked { transform: translateY(-8px); }
+.action { min-height: 2.75rem; padding: 0 22px; border: 0; border-radius: 999px; background: #ffd66b; color: #2e1d63; font-weight: 900; cursor: pointer; }
+.suits { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.suits button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: #fffdf7; font-size: 1.7rem; cursor: pointer; }

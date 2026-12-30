@@ -1,0 +1,13 @@
+/* Bone tiles on a red café cloth. */
+.felt { width: min(100%, 34rem); margin-inline: auto; padding: 16px; border-radius: 20px; background: #7c2f2a; color: #fdeede; text-align: center; box-shadow: var(--shadow-lg); }
+.chain { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; min-height: 80px; margin-bottom: 14px; padding: 8px; border-radius: 12px; background: rgb(0 0 0 / 22%); }
+.hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 10px; }
+.tile { display: inline-flex; gap: 2px; padding: 3px; border-radius: 6px; background: #241b16; }
+.half { display: grid; grid-template-columns: repeat(3, 7px); grid-template-rows: repeat(3, 7px); gap: 1px; padding: 3px; border-radius: 4px; background: #fbf4e4; }
+.pip { border-radius: 50%; background: #241b16; }
+.pick { min-height: 44px; padding: 4px; border: 2px solid transparent; border-radius: 10px; background: none; cursor: pointer; }
+.pick:not(:disabled) { border-color: #ffd66b; }
+.pick:disabled { opacity: 0.55; cursor: default; }
+.picked { background: #ffd66b; transform: translateY(-6px); }
+.actions { display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
+.actions button { min-height: 2.75rem; padding: 0 20px; border: 0; border-radius: 999px; background: #ffd66b; color: #3a1a10; font-weight: 900; cursor: pointer; }

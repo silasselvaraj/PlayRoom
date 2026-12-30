@@ -137,6 +137,48 @@ export const RULES: Record<string, string[]> = {
     'Most pairs when all are taken wins.',
     'Closed cards are never sent to either player.',
   ],
+  'nine-mens-morris': [
+    "Each player has nine pieces. First take turns placing them on the 24 points, then slide them along the lines.",
+    "Three in a row along a line is a mill: take one of the opponent’s pieces, preferring one outside a mill.",
+    "With only three pieces left, you may jump to any empty point.",
+    "Win by leaving the opponent with two pieces or no move. Eighty moves without a capture is a draw.",
+  ],
+  'ultimate-tic-tac-toe': [
+    "Nine small boards form one big board. Win a small board with three in a row.",
+    "The square you play sends your opponent to the matching board. If it is already decided, they choose freely.",
+    "Three small boards in a row wins. If every board is decided without that, it is a draw.",
+  ],
+  'dominoes': [
+    "Double-six tiles, seven each. Play a tile that matches either end of the chain.",
+    "If nothing fits, draw until something does. With no tiles left to draw, pass.",
+    "Empty your hand to win. If neither player can move, the fewer pips wins.",
+  ],
+  'crazy-eights': [
+    "Seven cards each. Play a card matching the suit or rank of the top card.",
+    "Eights are wild: play one on any of your turns and name the next suit.",
+    "If you cannot play, draw until you can. The pile is reshuffled when the deck runs out.",
+    "First to empty their hand wins.",
+  ],
+  'pig': [
+    "On your turn, roll as often as you like, adding each roll to your turn total.",
+    "Hold to add the total to your score. Roll a one and the total is lost and the turn passes.",
+    "First to the target wins. The host chooses 100 or 50.",
+  ],
+  'thin-ice': [
+    "On a 7×7 frozen lake, step one tile in any direction, including diagonally.",
+    "Then crack any free tile so that nobody can use it.",
+    "A player who cannot step on their turn falls through and loses.",
+  ],
+  'lighthouse': [
+    "Each player hides three boats on their own 6×6 sea. Both hide at once.",
+    "On your turn either shine a beam, which tells you how many boats are in one row or column, or guess one square.",
+    "Find all three boats first to win.",
+  ],
+  'secret-auction': [
+    "Nine treasures worth 1 to 9 are sold one at a time, in a secret order.",
+    "Both bid in secret from a purse of 100 coins. Both pay their bids; the higher bid takes the treasure. A tie wins nothing.",
+    "Most treasure wins. If level, the player with more coins left wins.",
+  ],
 };
 
 for (const rules of Object.values(RULES)) rules.push(END);

@@ -68,7 +68,7 @@ Then check the app itself:
 
 `npm run verify:rooms` checks rooms and realtime. Leave it until phase 6.
 
-## 6. Turn on matches and all 23 games
+## 6. Turn on matches and all the games
 
 Do these after the steps above, from the project folder.
 
@@ -99,3 +99,13 @@ Redeploy it whenever a game engine changes.
 
 A brand-new project can instead run `supabase/setup.sql` once, which contains
 all three migrations, then do steps 2 to 4.
+
+## 7. Add the eight newer games
+
+For a project set up before 2026-12-31. In the SQL Editor, run only
+[`supabase/migrations/20261231000004_new_games.sql`](supabase/migrations/20261231000004_new_games.sql),
+then deploy the function again and push the frontend:
+
+```powershell
+npx supabase functions deploy match --project-ref iiczmzgzudfeaoonxeyq
+```

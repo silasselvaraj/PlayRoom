@@ -39,6 +39,14 @@ function candidates(id: string, state: any, view: any): unknown[] {
     case 'lightshift': return range(49).flatMap((cell) => [{ type: 'turn', cell }, { type: 'place', cell, mirror: '/' }, { type: 'place', cell, mirror: '\\' }]);
     case 'island-wars': return [{ type: 'end' }, ...range(12).flatMap((a) => [{ type: 'reinforce', island: a }, ...range(12).map((b) => ({ type: 'attack', from: a, to: b }))])];
     case 'memory-heist': return [...range(36).map((cell) => ({ type: 'flip', cell })), { type: 'swap', a: 0, b: 1 }, { type: 'heist' }];
+    case 'nine-mens-morris': return view.legal;
+    case 'ultimate-tic-tac-toe': return cells(81);
+    case 'dominoes': return view.legal;
+    case 'crazy-eights': return [{ type: 'draw' }, { type: 'pass' }, ...range(52).map((card) => ({ type: 'play', card, suit: card % 4 }))];
+    case 'pig': return [{ type: 'roll' }, { type: 'hold' }];
+    case 'thin-ice': return view.steps.flatMap((to: number) => range(49).map((crack) => ({ to, crack })));
+    case 'lighthouse': return [{ type: 'hide', cells: [0, 7, 14] }, ...range(36).map((cell) => ({ type: 'guess', cell })), ...['row', 'column'].flatMap((axis) => range(6).map((index) => ({ type: 'beam', axis, index })))];
+    case 'secret-auction': return range(101).map((bid) => ({ round: view.round, bid }));
     default: throw new Error(`no candidates for ${id}`);
   }
 }
@@ -73,7 +81,7 @@ const ids = Object.keys(ENGINES);
 
 describe('every game', () => {
   it('has an engine, an interface, rules and a library entry', () => {
-    expect(ids).toHaveLength(23);
+    expect(ids).toHaveLength(31);
     for (const registry of [GAME_UIS, RULES, GAME_META]) expect(Object.keys(registry).sort()).toEqual([...ids].sort());
   });
 

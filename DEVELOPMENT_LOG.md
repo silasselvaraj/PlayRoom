@@ -171,3 +171,8 @@ for phases 3 to 5.
   0.6-0.9 s for four moves and 1.7-2.2 s for two (the first and third from one
   tab, when its function call itself was slow). Function not yet redeployed.
 - Not done: showing a move before the server accepts it.
+
+## Eight more games (2026-12-31)
+- Nine Men's Morris, Ultimate Tic-Tac-Toe, Dominoes, Crazy Eights, Pig, Thin
+  Ice, Lighthouse, Secret Auction (31 games in all).
+- Needs migration 4, then a function deploy, then the frontend.

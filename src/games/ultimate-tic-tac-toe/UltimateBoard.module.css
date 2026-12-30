@@ -1,0 +1,10 @@
+/* Nine sheets of graph paper on a navy blotter. */
+.wrap { width: min(100%, 30rem); margin-inline: auto; text-align: center; }
+.big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px; border-radius: 16px; background: #24305e; box-shadow: var(--shadow-lg); }
+.small { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; border-radius: 8px; background: #aab4d6; }
+.lit { background: #ffc94a; box-shadow: 0 0 0 3px #ffc94a; }
+.won { background: #6fd3a8; }
+.cell { aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 3px; background: #fbf9f0; color: #24305e; font-size: clamp(0.8rem, 3.6vw, 1.2rem); font-weight: 900; }
+.cell:not(:disabled) { cursor: pointer; }
+.last { background: #ffe7a8; }
+.claim { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 8px; background: rgb(251 249 240 / 78%); color: #d6473a; font-size: 3.5rem; font-weight: 900; pointer-events: none; }
