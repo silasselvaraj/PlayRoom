@@ -1,0 +1,16 @@
+/* A surveyor's parchment map. */
+.map { width: min(100%, 30rem); margin-inline: auto; padding: 16px; border-radius: 4px; background: radial-gradient(circle, #f3e3b8, #d9bd83); color: #3f2d12; box-shadow: var(--shadow-lg), inset 0 0 40px rgb(92 63 20 / 45%); font-weight: 800; }
+.small { font-size: 0.8rem; font-weight: 600; }
+.board { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; }
+.plot { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; padding: 0; border: 1px dashed #8a6b35; background: rgb(255 255 255 / 25%); cursor: pointer; }
+.plot:disabled { cursor: default; }
+.plot:not(:disabled):hover { background: rgb(255 255 255 / 70%); }
+.fieldA { background: rgb(19 122 120 / 30%); }
+.fieldB { background: rgb(177 72 37 / 30%); }
+.teal, .rust { width: 70%; height: 78%; clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%); animation: plant 0.25s ease-out; }
+.teal { background: #137a78; }
+.rust { background: repeating-linear-gradient(45deg, #b14825 0 5px, #8e3416 5px 9px); }
+.last { outline: 2px solid #fff; outline-offset: -4px; }
+.pass { min-height: 2.6rem; margin-top: 10px; padding: 0 22px; border: 2px solid #3f2d12; background: transparent; font-weight: 900; cursor: pointer; }
+.pass:disabled { opacity: 0.4; cursor: default; }
+@keyframes plant { from { transform: translateY(-12px); opacity: 0; } }

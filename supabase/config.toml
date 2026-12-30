@@ -1,0 +1,6 @@
+project_id = "iiczmzgzudfeaoonxeyq"
+
+# The function verifies the caller itself (auth.getUser), which works with
+# publishable keys and the project's current signing keys.
+[functions.match]
+verify_jwt = false

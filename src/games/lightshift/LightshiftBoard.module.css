@@ -1,0 +1,16 @@
+/* A midnight optics bench. */
+.observatory { width: min(100%, 28rem); margin-inline: auto; padding: 14px; border-radius: 14px; background: #0a0f1f; color: #cfe0ff; box-shadow: var(--shadow-lg), inset 0 0 0 1px #33406b; }
+.rim { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; min-height: 1.6rem; font-size: 0.75rem; font-weight: 900; }
+.mine { color: #ffe66b; text-shadow: 0 0 8px #ffe66b; }
+.theirs { color: #ff7ad9; }
+.board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.tile { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; background: #141c36; color: #ffe66b; font-size: 1.2rem; cursor: pointer; }
+.tile:disabled { cursor: default; }
+.tile:not(:disabled):hover { background: #24315c; }
+.lit { background: radial-gradient(circle, #6d6420, #232a3a); box-shadow: 0 0 10px #ffe66b88; }
+.block { background: repeating-linear-gradient(45deg, #4b4f63 0 5px, #353849 5px 10px); }
+.rising, .falling { position: absolute; top: 46%; left: 4%; width: 92%; height: 8%; border-radius: 4px; background: linear-gradient(90deg, #9fe8ff, #fff, #9fe8ff); transition: transform 0.3s; }
+.rising { transform: rotate(-45deg); }
+.falling { transform: rotate(45deg); }
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.tools button { min-height: 2.4rem; padding: 0 12px; border: 1px solid #9fe8ff; border-radius: 6px; background: transparent; color: inherit; font-weight: 800; cursor: pointer; }

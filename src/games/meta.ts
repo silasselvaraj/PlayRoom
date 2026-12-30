@@ -1,0 +1,47 @@
+/** How each game is presented in the library. Every game is for two players. */
+export interface GameMeta {
+  name: string;
+  category: 'classic' | 'original';
+  blurb: string;
+  minutes: number;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  /** Thumbnail background and ink. */
+  colors: [string, string];
+}
+
+const game = (
+  name: string,
+  category: GameMeta['category'],
+  difficulty: GameMeta['difficulty'],
+  minutes: number,
+  colors: [string, string],
+  blurb: string,
+): GameMeta => ({ name, category, difficulty, minutes, colors, blurb });
+
+export const GAME_META: Record<string, GameMeta> = {
+  chess: game('Chess', 'classic', 'Hard', 30, ['#3a2417', '#e9cfa3'], 'The full game of kings, with castling, en passant and promotion.'),
+  'connect-four': game('Connect Four', 'classic', 'Easy', 8, ['#1c4fc0', '#ffcc22'], 'Drop discs and line up four before your friend does.'),
+  checkers: game('Checkers', 'classic', 'Medium', 20, ['#2f6b45', '#d9533f'], 'Jump, capture and crown your way across the board.'),
+  battleship: game('Battleship', 'classic', 'Medium', 15, ['#071b2e', '#6fd3c4'], 'Hide your fleet, then hunt theirs one shot at a time.'),
+  'tic-tac-toe': game('Tic-Tac-Toe', 'classic', 'Easy', 2, ['#2f3b36', '#f4f1e8'], 'Three in a row on the café chalkboard.'),
+  reversi: game('Reversi', 'classic', 'Medium', 20, ['#1f7a4a', '#ffffff'], 'Trap their discs and flip the whole board your way.'),
+  gomoku: game('Gomoku', 'classic', 'Medium', 15, ['#d9a352', '#17130c'], 'Five stones in a line on a fifteen-point grid.'),
+  mancala: game('Mancala', 'classic', 'Medium', 12, ['#7a4522', '#8fe0d0'], 'Sow glass seeds and gather the bigger harvest.'),
+  'dots-and-boxes': game('Dots and Boxes', 'classic', 'Easy', 8, ['#eef5fd', '#d6473a'], 'Draw lines, close boxes, and keep the chain going.'),
+  nim: game('Nim', 'classic', 'Easy', 3, ['#2a1a10', '#ffc94a'], 'Take matches by the row. Whoever takes the last one wins.'),
+  'rock-paper-scissors': game('Rock Paper Scissors', 'classic', 'Easy', 2, ['#ffd84d', '#1d2244'], 'Secret hands, simultaneous reveal, loud arguments.'),
+  backgammon: game('Backgammon', 'classic', 'Hard', 25, ['#1f5c58', '#e9c98f'], 'Race home, hit blots and bear off before they do.'),
+  'word-duel': game('Word Duel', 'classic', 'Medium', 8, ['#f4efe2', '#2e7d4f'], 'Race to crack the same five-letter word.'),
+  mastermind: game('Mastermind', 'classic', 'Medium', 10, ['#2b303c', '#b18cf5'], 'One sets a colour code, the other has ten tries to break it.'),
+  slapjack: game('Slapjack', 'classic', 'Easy', 6, ['#c0392f', '#fffdf8'], 'Flip cards and slap the jacks first.'),
+  territory: game('Territory', 'original', 'Hard', 20, ['#d9bd83', '#137a78'], 'Surround land, capture banners and hold the map.'),
+  'treasure-run': game('Treasure Run', 'original', 'Medium', 15, ['#1d7f9c', '#f5e27a'], 'Grab crowns, dodge hidden traps and shove your rival.'),
+  shift: game('Shift', 'original', 'Medium', 12, ['#134e4a', '#f26b5b'], 'Slide whole rows to snap three pieces into line.'),
+  'hex-clash': game('Hex Clash', 'original', 'Hard', 15, ['#1b1740', '#22d3ee'], 'Build an unbroken chain across the arena. No draws.'),
+  'potion-panic': game('Potion Panic', 'original', 'Easy', 12, ['#3a2456', '#7fe0a4'], 'Brew three potions while sabotaging your rival’s shelf.'),
+  lightshift: game('Lightshift', 'original', 'Medium', 12, ['#0a0f1f', '#ffe66b'], 'Turn mirrors until the beam lands on your crystal.'),
+  'island-wars': game('Island Wars', 'original', 'Medium', 15, ['#12506e', '#f0d692'], 'Cross bridges and conquer the archipelago.'),
+  'memory-heist': game('Memory Heist', 'original', 'Medium', 12, ['#3d0f22', '#d9b45a'], 'Remember the loot, scramble the cases, steal the haul.'),
+};
+
+export const FEATURED = ['hex-clash', 'memory-heist', 'chess'];

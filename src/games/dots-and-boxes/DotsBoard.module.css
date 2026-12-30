@@ -1,0 +1,16 @@
+/* A page from a school notebook, played in two inks. */
+.paper { width: min(100%, 26rem); margin-inline: auto; padding: 18px; border-left: 4px double #e5737b; background: repeating-linear-gradient(#fff 0 27px, #cfe3f5 27px 28px); box-shadow: var(--shadow-lg); font-weight: 800; }
+.grid { display: grid; aspect-ratio: 1; }
+.dot { border-radius: 50%; background: var(--ink); }
+.across, .down { padding: 0; border: 0; border-radius: 6px; background: transparent; cursor: pointer; }
+.across { margin-block: 3px; }
+.down { margin-inline: 3px; }
+.across:disabled, .down:disabled { cursor: default; }
+.across:not(:disabled):hover, .down:not(:disabled):hover { background: rgb(29 34 68 / 25%); }
+.across.mine, .down.mine { background: #2457c5; }
+.across.theirs, .down.theirs { background: #d6473a; }
+.across.last, .down.last { box-shadow: 0 0 0 3px var(--yellow); }
+.box { display: flex; align-items: center; justify-content: center; font-family: var(--font-display); }
+.box.mine { background: rgb(36 87 197 / 22%); color: #1c449c; animation: scribble 0.3s ease-out; }
+.box.theirs { background: rgb(214 71 58 / 22%); color: #a32c22; animation: scribble 0.3s ease-out; }
+@keyframes scribble { from { transform: scale(0.4) rotate(-8deg); opacity: 0; } }

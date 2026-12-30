@@ -1,0 +1,15 @@
+/* A red-checked diner table. */
+.table { width: min(100%, 26rem); margin-inline: auto; padding: 18px; border-radius: 22px; background: repeating-conic-gradient(#c0392f 0 25%, #f6ead9 0 50%) 0 0 / 48px 48px; box-shadow: var(--shadow-lg); }
+.table p { display: table; margin: 8px auto; padding: 2px 14px; border-radius: 999px; background: #fffdf8; font-weight: 800; }
+.pile { display: flex; align-items: center; justify-content: center; width: 11rem; height: 15rem; margin: 0 auto; padding: 0; border: 0; border-radius: 16px; background: rgb(29 34 68 / 35%); cursor: pointer; touch-action: manipulation; }
+.pile:disabled { cursor: default; }
+.pile:not(:disabled):active { transform: scale(0.95); }
+.card { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 10rem; height: 14rem; border-radius: 12px; background: #fffdf8; box-shadow: 0 6px 12px rgb(0 0 0 / 35%); animation: deal 0.18s ease-out; }
+.card b { font: 900 4rem var(--font-display); line-height: 1; }
+.card i { font-size: 3.5rem; font-style: normal; }
+.red { color: #c0262d; }
+.empty { color: #fff; font-weight: 900; }
+.flip { min-height: 3.2rem; padding: 0 28px; border: 0; border-radius: 999px; background: #1d2244; color: #fff; font-weight: 900; cursor: pointer; }
+.flip:disabled { opacity: 0.55; cursor: default; }
+.shout { animation: deal 0.3s; }
+@keyframes deal { from { transform: translateY(-30px) rotate(-12deg); opacity: 0; } }

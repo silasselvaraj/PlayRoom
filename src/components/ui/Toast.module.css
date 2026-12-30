@@ -1,0 +1,50 @@
+.stack {
+  position: fixed;
+  z-index: 50;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  left: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 24rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  border-left: 6px solid var(--yellow);
+  pointer-events: auto;
+  animation: in 0.25s var(--ease);
+}
+
+.success {
+  border-left-color: var(--mint);
+}
+
+.error {
+  border-left-color: var(--coral);
+}
+
+.toast button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

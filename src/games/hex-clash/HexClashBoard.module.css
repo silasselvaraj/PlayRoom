@@ -1,0 +1,14 @@
+/* A dark crystal arena. */
+.arena { width: min(100%, 34rem); margin-inline: auto; padding: 12px; border-radius: 24px; background: radial-gradient(circle at 50% 20%, #2b2456, #100d24); color: #e9e4ff; font-weight: 800; box-shadow: var(--shadow-lg); }
+.arena svg { display: block; width: 100%; height: auto; }
+.hex { fill: #2f2a55; stroke: #6d65a8; stroke-width: 0.8; transition: fill 0.2s; }
+.free { cursor: pointer; }
+.free:hover, .free:focus-visible { fill: #4b4488; outline: none; }
+.a { fill: #ec4899; }
+.b { fill: #22d3ee; }
+.last { stroke: #fff; stroke-width: 2; }
+.path { animation: glow 0.8s ease-in-out infinite alternate; }
+.edgeA, .edgeB { stroke-width: 3.5; stroke-linecap: round; }
+.edgeA { stroke: #ec4899; }
+.edgeB { stroke: #22d3ee; }
+@keyframes glow { to { filter: brightness(1.6); } }

@@ -1,0 +1,18 @@
+/* Night operations: deep water, steel and a radar sweep. */
+.navy { width: min(100%, 28rem); margin-inline: auto; padding: 14px; border-radius: 14px; background: #071b2e; color: #bfe6ff; box-shadow: var(--shadow-lg); }
+.navy h2 { margin: 10px 0 6px; font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: #6fd3c4; }
+.sea { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; padding: 4px; border: 2px solid #1d5a78; border-radius: 6px; background: #0b2e4a; }
+.radar { background: repeating-radial-gradient(circle, #073b33 0 18px, #0d5548 19px 20px); position: relative; overflow: hidden; }
+.radar::after { content: ''; position: absolute; inset: -25%; background: conic-gradient(rgb(111 255 200 / 28%), transparent 25%); animation: sweep 4s linear infinite; pointer-events: none; }
+.cell { aspect-ratio: 1; padding: 0; border: 0; border-radius: 3px; background: rgb(40 130 190 / 35%); cursor: pointer; }
+.cell:disabled { cursor: default; }
+.cell:not(:disabled):hover { background: rgb(120 220 255 / 55%); }
+.ship { background: linear-gradient(#aab7c4, #66788a); }
+.hit { background: radial-gradient(circle, #fff1a6 10%, #ff6b2d 35%, #9b1c1c 70%); animation: boom 0.45s ease-out; }
+.miss { background: radial-gradient(circle, #eaf8ff 18%, rgb(40 130 190 / 35%) 22% 40%, rgb(234 248 255 / 45%) 44% 50%, rgb(40 130 190 / 35%) 54%); animation: splash 0.5s ease-out; }
+.tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.tools button { min-height: 2.6rem; padding: 0 14px; border: 1px solid #6fd3c4; border-radius: 6px; background: #0b2e4a; color: #dff6ff; font-weight: 800; cursor: pointer; }
+.tools button:disabled { opacity: 0.4; cursor: default; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@keyframes boom { from { transform: scale(1.8); } }
+@keyframes splash { from { transform: scale(0.3); } }

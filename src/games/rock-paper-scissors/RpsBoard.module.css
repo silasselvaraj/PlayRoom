@@ -1,0 +1,12 @@
+/* A comic-book showdown. */
+.ring { width: min(100%, 30rem); margin-inline: auto; padding: 18px; border: 4px solid var(--ink); border-radius: 18px; background: radial-gradient(rgb(29 34 68 / 14%) 20%, transparent 22%) 0 0 / 12px 12px, #ffd84d; box-shadow: 8px 8px 0 var(--ink); }
+.score { font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; }
+.reveal { display: flex; align-items: center; justify-content: space-around; margin-bottom: 12px; padding: 8px; border: 3px solid var(--ink); background: #fff; font-size: 1.1rem; animation: pow 0.4s cubic-bezier(0.2, 1.8, 0.4, 1); }
+.reveal span { font-size: 3rem; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.choices button { display: flex; flex-direction: column; align-items: center; padding: 12px 4px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; font-weight: 900; text-transform: capitalize; cursor: pointer; box-shadow: 0 5px 0 var(--ink); }
+.choices button span { font-size: 2.6rem; }
+.choices button:not(:disabled):hover { transform: rotate(-3deg) scale(1.05); }
+.choices button:disabled { opacity: 0.5; cursor: default; }
+.choices .locked:disabled { opacity: 1; background: #f26b5b; }
+@keyframes pow { from { transform: scale(0.3) rotate(-10deg); } }

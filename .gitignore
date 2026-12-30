@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# Private configuration
+.env
+.env.*
+!.env.example
+.dev.vars
+supabase/.temp/
+supabase/.branches/
+
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

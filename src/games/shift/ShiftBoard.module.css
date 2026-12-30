@@ -1,0 +1,14 @@
+/* A mid-century modern puzzle tray. */
+.lab { width: min(100%, 28rem); margin-inline: auto; padding: 16px; border-radius: 20px; background: #134e4a; color: #fdf3dc; font-weight: 800; box-shadow: var(--shadow-lg); }
+.board { display: grid; grid-template-columns: 0.6fr repeat(6, 1fr) 0.6fr; gap: 4px; }
+.arrow { padding: 0; border: 0; border-radius: 8px; min-height: 1.7rem; background: #e9a23b; color: #3d2506; cursor: pointer; }
+.arrow:disabled { opacity: 0.35; cursor: default; }
+.slot { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; padding: 0; border: 0; border-radius: 10px; background: #0b3533; cursor: pointer; }
+.slot:disabled { cursor: default; }
+.slot:not(:disabled):hover { background: #1f6b65; }
+.circle, .diamond { display: block; width: 68%; height: 68%; animation: drop 0.25s ease-out; }
+.circle { border-radius: 50%; background: #f26b5b; }
+.diamond { background: #f7e3b0; transform: rotate(45deg) scale(0.82); }
+.burst { animation: burst 0.6s ease-out; }
+@keyframes drop { from { opacity: 0; } }
+@keyframes burst { from { background: #ffe27a; transform: scale(1.15); } }
