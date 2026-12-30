@@ -86,6 +86,8 @@ export function createMatchService(store: MatchStore, engines: Record<string, An
 
         const state = engine.apply(match.state, action, seat, random);
         const result = engine.result(state);
+        const { turn: turnPlayerId, views } = describe(engine, state, match.players);
+        const winner = result && result.winner !== null ? match.players[result.winner] : null;
         try {
           const next = await store.commit({
             sessionId,
@@ -94,11 +96,21 @@ export function createMatchService(store: MatchStore, engines: Record<string, An
             action,
             isPublic: engine.isPublic?.(action) ?? true,
             state,
-            ...describe(engine, state, match.players),
+            turn: turnPlayerId,
+            views,
             finished: result !== null,
-            winner: result && result.winner !== null ? match.players[result.winner] : null,
+            winner,
           });
-          return { version: next };
+          // The mover's own new position, so their screen need not reload for it.
+          // The views are keyed by player, and only the caller's is returned.
+          return {
+            version: next,
+            view: views[userId],
+            turnPlayerId: result ? null : turnPlayerId,
+            status: result ? ('completed' as const) : ('active' as const),
+            winnerId: winner,
+            endReason: result ? ('rules' as const) : null,
+          };
         } catch (error) {
           const stale = error instanceof MatchError && error.message === 'STALE_VERSION';
           if (!stale || !engine.simultaneous || attempt >= 3) throw error;

@@ -94,32 +94,30 @@ export function createRoomService(client: SupabaseClient) {
   }
 
   async function latestMatch(roomId: string): Promise<Match | null> {
+    // One query, so the session and the view are from the same instant.
+    // RLS returns only this player's view row.
     const session = await client
       .from('game_sessions')
-      .select('id, game_id, status, player_one_id, player_two_id, turn_player_id, winner_id, end_reason')
+      .select('id, game_id, status, player_one_id, player_two_id, turn_player_id, winner_id, end_reason, game_views (view, version)')
       .eq('room_id', roomId)
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle();
     if (session.error) throw session.error;
-    if (!session.data) return null;
-
-    // RLS returns only this player's row.
-    const view = await client.from('game_views').select('view, version').eq('session_id', session.data.id).maybeSingle();
-    if (view.error) throw view.error;
-    if (!view.data) return null;
-
     const s = session.data;
+    const view = (s?.game_views as { view: unknown; version: number }[] | undefined)?.[0];
+    if (!s || !view) return null;
+
     return {
       id: s.id,
       gameId: s.game_id,
       status: s.status,
-      version: view.data.version,
+      version: view.version,
       playerIds: [s.player_one_id, s.player_two_id],
       turnPlayerId: s.turn_player_id,
       winnerId: s.winner_id,
       endReason: s.end_reason,
-      view: view.data.view,
+      view: view.view,
     };
   }
 
@@ -166,25 +164,24 @@ export function createRoomService(client: SupabaseClient) {
     },
     /** Null means the room is gone or this player is no longer in it. */
     async snapshot(roomId: string): Promise<RoomSnapshot | null> {
-      const room = await client
-        .from('rooms')
-        .select('id, code, game_id, host_id, status, options')
-        .eq('id', roomId)
-        .maybeSingle();
+      // All at once: one wait, not one after another.
+      const [room, players, match] = await Promise.all([
+        client.from('rooms').select('id, code, game_id, host_id, status, options').eq('id', roomId).maybeSingle(),
+        client
+          .from('room_players')
+          .select('player_id, seat, is_ready, wants_rematch, profiles (username, avatar_id)')
+          .eq('room_id', roomId)
+          .order('seat'),
+        latestMatch(roomId),
+      ]);
       if (room.error) throw room.error;
       if (!room.data) return null;
-
-      const players = await client
-        .from('room_players')
-        .select('player_id, seat, is_ready, wants_rematch, profiles (username, avatar_id)')
-        .eq('room_id', roomId)
-        .order('seat');
       if (players.error) throw players.error;
 
       const current = toRoom(room.data as RoomRow);
 
       return {
-        match: current.status === 'closed' ? null : await latestMatch(roomId),
+        match: current.status === 'closed' ? null : match,
         room: current,
         players: (players.data as unknown as PlayerRow[]).map((row) => ({
           playerId: row.player_id,

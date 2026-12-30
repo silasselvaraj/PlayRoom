@@ -24,7 +24,7 @@ export function RoomPage() {
 }
 
 function Room({ client, service, matches, roomId, playerId }: NonNullable<typeof rooms> & { roomId: string; playerId: string }) {
-  const { snapshot, online, status, removed, error, refresh } = useRoom(client, service, roomId, playerId);
+  const { snapshot, online, status, removed, error, refresh, apply } = useRoom(client, service, roomId, playerId);
   const attempt = useAttempt();
   const toast = useToast();
   const navigate = useNavigate();
@@ -85,6 +85,19 @@ function Room({ client, service, matches, roomId, playerId }: NonNullable<typeof
   // new view arrives, so a quick second click cannot act on the old one.
   const act = (action: () => Promise<unknown>) => attempt(action).finally(refresh);
   const { match } = snapshot;
+  // A move that returns its new position unlocks at once; the reload only confirms it.
+  const play = async (sessionId: string, version: number, move: unknown) => {
+    let shown = false;
+    await attempt(async () => {
+      const update = await matches.move(sessionId, version, move);
+      if (update) {
+        apply(update);
+        shown = true;
+      }
+    });
+    const reload = refresh();
+    if (!shown) await reload;
+  };
 
   const inMatch = snapshot.room.status !== 'waiting';
   if (match && inMatch) shownMatch.current = match.id;
@@ -100,7 +113,7 @@ function Room({ client, service, matches, roomId, playerId }: NonNullable<typeof
           online={online}
           connected={status === 'connected'}
           gameName={game?.name ?? 'this game'}
-          onMove={(move) => act(() => matches.move(match.id, match.version, move))}
+          onMove={(move) => play(match.id, match.version, move)}
           onResign={() => act(() => matches.resign(match.id))}
           onClaim={() => act(() => matches.claimAbandonment(match.id))}
           onRematch={() =>

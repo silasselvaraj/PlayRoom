@@ -162,3 +162,12 @@ for phases 3 to 5.
   reload shows the lobby).
 - Still untested: most games played out to a natural finish through the UI,
   claiming an abandoned match, two physical devices.
+
+## Faster moves (2026-12-31)
+- Pushed match rows are applied to the board directly; the room loads in
+  parallel; the match function is called in eu-west-1 (the database's region);
+  a move's reply carries the mover's new view (needs the function redeployed).
+- Two tabs, Gomoku, six moves, click to board: about 2.5 s before; after, about
+  0.6-0.9 s for four moves and 1.7-2.2 s for two (the first and third from one
+  tab, when its function call itself was slow). Function not yet redeployed.
+- Not done: showing a move before the server accepts it.

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { describeError } from '../../lib/errors';
+import { applyUpdate, isOlder, updateFromRows, type MatchUpdate, type SessionRow, type ViewRow } from './matchUpdate';
 import { connectRoom, type ConnectionStatus } from './roomConnection';
 import type { RoomService, RoomSnapshot } from './roomService';
 
@@ -13,6 +14,8 @@ export interface LiveRoom {
   error: string | null;
   /** Resolves once the newest snapshot has been applied or has failed. */
   refresh: () => Promise<void>;
+  /** Shows a position that arrived ahead of the reload. */
+  apply: (update: MatchUpdate) => void;
 }
 
 export function useRoom(client: SupabaseClient, service: RoomService, roomId: string, playerId: string): LiveRoom {
@@ -24,6 +27,16 @@ export function useRoom(client: SupabaseClient, service: RoomService, roomId: st
   const latest = useRef(0);
   const newest = useRef<Promise<void>>(Promise.resolve());
 
+  const rows = useRef<{ session: SessionRow | null; view: ViewRow | null }>({ session: null, view: null });
+
+  const apply = useCallback((update: MatchUpdate) => {
+    setSnapshot((current) => {
+      if (!current?.match) return current;
+      const match = applyUpdate(current.match, update);
+      return match === current.match ? current : { ...current, match };
+    });
+  }, []);
+
   const refresh = useCallback(() => {
     // Only the newest request may apply, so a slow reply cannot undo a newer one.
     const request = ++latest.current;
@@ -34,7 +47,14 @@ export function useRoom(client: SupabaseClient, service: RoomService, roomId: st
       (next) => {
         if (request !== latest.current) return superseded();
         setError(null);
-        if (next) setSnapshot(next);
+        if (next) {
+          // A reload that started before a pushed move must not undo it.
+          setSnapshot((current) => {
+            const shown = current?.match;
+            const stale = shown && next.match?.id === shown.id && isOlder(next.match, shown);
+            return stale ? { ...next, match: shown } : next;
+          });
+        }
         else setRemoved(true);
       },
       (failure: unknown) => {
@@ -56,6 +76,18 @@ export function useRoom(client: SupabaseClient, service: RoomService, roomId: st
       playerId,
       heartbeat: () => service.heartbeat(roomId),
       onChange: refresh,
+      onMatchRow: (row) => {
+        if ('session' in row) rows.current.session = row.session;
+        else rows.current.view = row.view;
+        const { session, view } = rows.current;
+        if (!session) return;
+        setSnapshot((current) => {
+          if (!current?.match) return current;
+          const update = updateFromRows(current.match, session, view);
+          const match = update ? applyUpdate(current.match, update) : current.match;
+          return match === current.match ? current : { ...current, match };
+        });
+      },
       onPresence: setOnline,
       onStatus: setStatus,
       onRemoved: () => setRemoved(true),
@@ -74,5 +106,5 @@ export function useRoom(client: SupabaseClient, service: RoomService, roomId: st
     };
   }, [client, service, roomId, playerId, refresh]);
 
-  return { snapshot, online, status, removed, error, refresh };
+  return { snapshot, online, status, removed, error, refresh, apply };
 }

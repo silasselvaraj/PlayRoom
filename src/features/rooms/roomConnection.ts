@@ -1,6 +1,7 @@
 // Imported by the app and, as plain TypeScript, by scripts/verify-rooms.mjs:
 // keep runtime imports out of this file.
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { SessionRow, ViewRow } from './matchUpdate';
 
 export const HEARTBEAT_MS = 15_000;
 
@@ -12,6 +13,8 @@ export interface RoomConnectionOptions {
   heartbeat: () => Promise<void>;
   /** Something about the room may have changed: fetch it again. */
   onChange: () => void;
+  /** A match row as it arrived, so the board can move before the reload ends. */
+  onMatchRow?: (row: { session: SessionRow } | { view: ViewRow }) => void;
   onPresence: (onlinePlayerIds: string[]) => void;
   onStatus: (status: ConnectionStatus) => void;
   /** The server no longer counts this player as a member. */
@@ -58,8 +61,22 @@ export function connectRoom(client: SupabaseClient, options: RoomConnectionOptio
         { event: '*', schema: 'public', table: 'room_players', filter: `room_id=eq.${roomId}` },
         changed,
       )
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'game_sessions', filter: `room_id=eq.${roomId}` }, changed)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'game_views', filter: `player_id=eq.${playerId}` }, changed)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'game_sessions', filter: `room_id=eq.${roomId}` },
+        (change: { new: object }) => {
+          if (!closed && change?.new && 'id' in change.new) options.onMatchRow?.({ session: change.new as SessionRow });
+          changed();
+        },
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'game_views', filter: `player_id=eq.${playerId}` },
+        (change: { new: object }) => {
+          if (!closed && change?.new && 'session_id' in change.new) options.onMatchRow?.({ view: change.new as ViewRow });
+          changed();
+        },
+      )
       // Row changes start flowing slightly after the join; fetch again then.
       .on('system', {}, (message: { extension?: string; status?: string }) => {
         if (message.extension === 'postgres_changes' && message.status === 'ok') changed();
