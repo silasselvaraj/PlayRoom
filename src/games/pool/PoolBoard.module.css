@@ -1,0 +1,5 @@
+/* A lamp over green baize. */
+.hall { width: min(100%, 24rem); margin-inline: auto; padding: 12px; border-radius: 20px; background: #10231f; color: #e5f6f1; text-align: center; box-shadow: var(--shadow-lg); }
+.hall p { margin: 2px 0 8px; font-weight: 700; }
+.place { min-height: 2.75rem; margin-bottom: 8px; padding: 0 18px; border: 0; border-radius: 999px; background: #3a6d63; color: #fff; font-weight: 800; cursor: pointer; }
+.place[aria-pressed='true'] { background: #ffe14d; color: #222; }

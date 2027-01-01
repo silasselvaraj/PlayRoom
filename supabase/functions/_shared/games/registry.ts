@@ -30,6 +30,9 @@ import { pig } from './pig.ts';
 import { thinIce } from './thin-ice.ts';
 import { lighthouse } from './lighthouse.ts';
 import { secretAuction } from './secret-auction.ts';
+import { football } from './football.ts';
+import { carrom } from './carrom.ts';
+import { pool } from './pool.ts';
 import { twoTruths } from './two-truths.ts';
 import { samePage } from './same-page.ts';
 import { liarsDice } from './liars-dice.ts';
@@ -75,6 +78,9 @@ export const ENGINES: Record<string, AnyEngine> = Object.fromEntries(
     thinIce,
     lighthouse,
     secretAuction,
+    football,
+    carrom,
+    pool,
     twoTruths,
     samePage,
     liarsDice,

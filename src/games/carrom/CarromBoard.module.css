@@ -1,0 +1,5 @@
+/* Polished wood. */
+.frame { width: min(100%, 32rem); margin-inline: auto; padding: 12px; border-radius: 20px; background: #3d2210; color: #fbe7c3; text-align: center; box-shadow: var(--shadow-lg); }
+.frame p { margin: 2px 0 8px; font-weight: 700; }
+.place { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 800; }
+.place input { flex: 1; min-height: 2.75rem; accent-color: #f4d35e; }

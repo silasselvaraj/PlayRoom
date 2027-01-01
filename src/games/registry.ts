@@ -126,4 +126,13 @@ export const GAME_UIS: Record<string, GameUi> = {
   'gin-rummy': {
     Board: lazy(() => import('./gin-rummy/GinRummyBoard')),
   },
+  football: {
+    Board: lazy(() => import('./football/FootballBoard')),
+  },
+  carrom: {
+    Board: lazy(() => import('./carrom/CarromBoard')),
+  },
+  pool: {
+    Board: lazy(() => import('./pool/PoolBoard')),
+  },
 };

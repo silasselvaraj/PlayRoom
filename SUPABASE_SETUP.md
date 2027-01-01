@@ -114,3 +114,8 @@ npx supabase functions deploy match --project-ref iiczmzgzudfeaoonxeyq
 
 Run [`supabase/migrations/20270101000005_party_games.sql`](supabase/migrations/20270101000005_party_games.sql)
 in the SQL Editor, deploy the function, then push the frontend.
+
+## 9. Add Football, Carrom and Pool
+
+Run [`supabase/migrations/20270102000006_flick_games.sql`](supabase/migrations/20270102000006_flick_games.sql)
+in the SQL Editor, deploy the function, then push the frontend.

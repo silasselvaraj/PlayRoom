@@ -55,6 +55,9 @@ const ART: Record<string, ReactNode> = {
   bazaar: <><path d="M26 28l8-14h52l8 14z" /><path d="M32 28v38M88 28v38M30 54h60" stroke="currentColor" strokeWidth="4" /><circle cx="48" cy="46" r="7" /><circle cx="66" cy="46" r="7" fill="#d9a441" /></>,
   'five-dice': <>{[0, 1, 2].map((i) => <rect key={i} x={24 + i * 26} y={24 + (i % 2) * 12} width="22" height="22" rx="5" />)}{[35, 61, 87].map((x, i) => <circle key={x} cx={x} cy={35 + (i % 2) * 12} r="4" fill="#19446b" />)}</>,
   'gin-rummy': <>{[0, 1, 2, 3].map((i) => <rect key={i} x={36 + i * 11} y="20" width="24" height="38" rx="4" stroke="#123527" strokeWidth="2" transform={`rotate(${(i - 1.5) * 10} 60 70)`} />)}</>,
+  football: <><rect x="16" y="10" width="88" height="60" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M60 10v60" stroke="currentColor" strokeWidth="2" /><circle cx="36" cy="40" r="10" fill="#e5484d" /><circle cx="60" cy="40" r="6" /><circle cx="84" cy="26" r="10" fill="#3366e0" /><path d="M46 40h6" stroke="currentColor" strokeWidth="3" /></>,
+  carrom: <><circle cx="60" cy="40" r="26" fill="none" stroke="currentColor" strokeWidth="2" />{[[22, 14], [98, 14], [22, 66], [98, 66]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="8" />)}<circle cx="60" cy="40" r="7" fill="#d62839" /><circle cx="49" cy="32" r="7" fill="#fff3da" stroke="currentColor" /><circle cx="72" cy="47" r="7" /></>,
+  pool: <>{[[52, 24], [68, 24], [60, 37]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="8" fill={['#f2c200', '#d5342f', '#151515'][i]} />)}<circle cx="60" cy="62" r="8" /><path d="M60 54v-6" stroke="currentColor" strokeWidth="3" strokeDasharray="3 3" /></>,
 };
 
 export function GameArt({ id, className }: { id: string; className?: string }) {

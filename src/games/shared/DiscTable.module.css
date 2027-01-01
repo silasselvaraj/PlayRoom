@@ -1,0 +1,11 @@
+.table { display: block; width: 100%; max-height: 72vh; touch-action: none; user-select: none; cursor: crosshair; border-radius: 14px; }
+.ring { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 7 7; opacity: 0.75; }
+.picked { stroke: #ffe14d; stroke-dasharray: none; opacity: 1; }
+.number { fill: #111; font-weight: 900; paint-order: stroke; stroke: #fff; stroke-width: 5; pointer-events: none; }
+.aim { stroke: #ffe14d; stroke-linecap: round; stroke-dasharray: 14 10; pointer-events: none; }
+.sliders { margin-top: 10px; text-align: left; font-size: 0.9rem; }
+.sliders summary { cursor: pointer; text-align: center; }
+.sliders label { display: flex; align-items: center; gap: 10px; margin-block: 6px; }
+.sliders input, .sliders select { flex: 1; min-width: 0; }
+.sliders button { display: block; margin-inline: auto; min-height: 2.75rem; padding: 0 28px; border: 0; border-radius: 999px; background: #ffe14d; color: #222; font-weight: 900; cursor: pointer; }
+.sliders button:disabled { opacity: 0.4; cursor: default; }

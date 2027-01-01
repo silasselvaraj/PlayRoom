@@ -187,3 +187,12 @@ for phases 3 to 5.
 - The team games (Sketch & Guess, Bomb Squad, Mind Meld, Silent Count) have
   engine and board files but are not registered, so they are not in the site or
   the function. They would also need team-result handling before going live.
+
+Live check (2027-01-01): all eight played to a finish by script against the real
+project, and started and synced in two browser tabs.
+
+## Football, Carrom and Pool (2027-01-02)
+- Shared physics in `_shared/games/discs.ts`: the function decides each shot and
+  the browser replays it with the same code (42 games).
+- Simplified rules: carrom fouls return coins; pool has no spin or called shots.
+- Needs migration 6, then a function deploy, then the frontend.

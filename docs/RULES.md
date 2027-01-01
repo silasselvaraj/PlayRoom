@@ -376,3 +376,35 @@ Engine: `supabase/functions/_shared/games/gin-rummy.ts`
 - The other player may add cards to your melds. If they match or beat you, they score with a 25 bonus.
 - First to 50 points wins, or the leader after twelve hands.
 - Either player may resign. An opponent silent for two minutes may be claimed against.
+
+## Football
+
+Engine: `supabase/functions/_shared/games/football.ts`
+
+- Five players each and one ball. On your turn, drag one of your players back and let go to fire it.
+- Players and ball bounce off each other, the walls and the posts. Only the ball can go in a goal.
+- After a goal the other side kicks off. Own goals count for your opponent.
+- First to three goals wins.
+- Either player may resign. An opponent silent for two minutes may be claimed against.
+
+## Carrom
+
+Engine: `supabase/functions/_shared/games/carrom.ts`
+
+- Place your striker along your line, then drag it back and let go.
+- White moves first. Pocket your own coins; each time you do, you shoot again.
+- The red queen must be covered: pocket one of yours with the same shot or the next, or it returns.
+- If the striker goes in, your coins from that shot return, plus one more.
+- Clear all your coins once the queen is covered to win.
+- Either player may resign. An opponent silent for two minutes may be claimed against.
+
+## Pool
+
+Engine: `supabase/functions/_shared/games/pool.ts`
+
+- Eight-ball. Drag back from the cue ball and let go.
+- The first legal pot after the break gives you solids or stripes. Pot one of yours to shoot again.
+- Hit your own group first. Missing, hitting the wrong ball or potting the cue ball is a foul.
+- After a foul your opponent may drag the cue ball anywhere before shooting.
+- Clear your group, then pot the 8. Potting the 8 early loses.
+- Either player may resign. An opponent silent for two minutes may be claimed against.

@@ -14,6 +14,9 @@ const cells = (n: number) => range(n).map((cell) => ({ cell }));
 const row = (y: number) => ({ x: 0, y, horizontal: true });
 
 /** Every action worth trying; the engine's own validation filters them. */
+const AIMS = [[0, -1000], [0, 1000], [700, -700], [-700, -700], [700, 700], [-700, 700], [300, -900], [-300, 900], [1000, 100], [-1000, -100]]
+  .map(([dx, dy]) => ({ dx, dy }));
+
 function candidates(id: string, state: any, view: any): unknown[] {
   switch (id) {
     case 'chess': return view.legal.map((m: any) => ({ from: m.from, to: m.to, ...(m.promotion && { promotion: 'q' }) }));
@@ -55,6 +58,9 @@ function candidates(id: string, state: any, view: any): unknown[] {
     case 'bazaar': return [...range(5).map((index) => ({ type: 'take', index })), ...range(5).flatMap((good) => range(7).map((n) => ({ type: 'sell', good, count: n + 1 })))];
     case 'five-dice': return [{ type: 'roll', hold: [true, false, true, false, false] }, ...range(13).map((category) => ({ type: 'score', category }))];
     case 'gin-rummy': return [{ type: 'draw', from: 'stock' }, { type: 'draw', from: 'pile' }, ...view.discards.map((card: number) => ({ type: 'discard', card, knock: false })), ...view.knocks.map((card: number) => ({ type: 'discard', card, knock: true }))];
+    case 'football': return AIMS.flatMap((aim) => range(10).map((i) => ({ type: 'shot', disc: i + 1, ...aim })));
+    case 'carrom': return AIMS.flatMap((aim) => [0, 250, 500, 750, 1000].map((at) => ({ type: 'shot', at, ...aim })));
+    case 'pool': return AIMS.map((aim) => ({ type: 'shot', ...aim }));
     default: throw new Error(`no candidates for ${id}`);
   }
 }
@@ -89,7 +95,7 @@ const ids = Object.keys(ENGINES);
 
 describe('every game', () => {
   it('has an engine, an interface, rules and a library entry', () => {
-    expect(ids).toHaveLength(39);
+    expect(ids).toHaveLength(42);
     for (const registry of [GAME_UIS, RULES, GAME_META]) expect(Object.keys(registry).sort()).toEqual([...ids].sort());
   });
 

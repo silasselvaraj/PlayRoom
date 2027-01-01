@@ -5,7 +5,7 @@
 A two-player online game lounge: React, TypeScript and Vite on Cloudflare Pages,
 with Supabase for identity, data and realtime.
 
-39 games for two players. In development: see [PROJECT_PLAN.md](PROJECT_PLAN.md)
+42 games for two players. In development: see [PROJECT_PLAN.md](PROJECT_PLAN.md)
 for progress, [docs/RULES.md](docs/RULES.md) for every game's rules and
 [DEPLOYMENT.md](DEPLOYMENT.md) to publish it.
 

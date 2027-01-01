@@ -58,6 +58,9 @@ export const GAME_META: Record<string, GameMeta> = {
   bazaar: game('Bazaar', 'original', 'Medium', 10, ['#f3dfb4', '#b8432f'], 'Gather goods and sell before prices fall.'),
   'five-dice': game('Five Dice', 'classic', 'Easy', 12, ['#19446b', '#ffc94a'], 'Three rolls, thirteen lines, one scorecard each.'),
   'gin-rummy': game('Gin Rummy', 'classic', 'Medium', 15, ['#123527', '#fffdf7'], 'Build sets and runs, then knock at the right moment.'),
+  football: game('Flick Football', 'original', 'Medium', 10, ['#2f8f4e', '#ffffff'], 'Pull back a player, fire at the ball, first to three goals.'),
+  carrom: game('Carrom', 'classic', 'Medium', 12, ['#eccd94', '#3d2210'], 'Flick the striker, pocket your coins and cover the queen.'),
+  pool: game('Pool', 'classic', 'Medium', 12, ['#147a6b', '#ffffff'], 'Eight-ball: clear your balls, then sink the black.'),
 };
 
 export const FEATURED = ['hex-clash', 'memory-heist', 'chess'];
