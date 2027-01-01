@@ -47,6 +47,14 @@ const ART: Record<string, ReactNode> = {
   'thin-ice': <>{grid(3, (r, c) => <rect x={34 + c * 18} y={13 + r * 18} width="16" height="16" rx="3" opacity={r === 1 && c === 2 ? 0.2 : 0.9} />)}<circle cx="42" cy="57" r="6" fill="#ff7a1a" /><circle cx="78" cy="21" r="6" fill="#5b3fa8" /></>,
   lighthouse: <><path d="M62 30L10 14v34z" opacity="0.35" /><path d="M56 68l5-42h12l5 42z" /><rect x="60" y="16" width="14" height="10" fill="#fff" /><path d="M14 72q8-6 16 0t16 0 16 0 16 0 16 0 16 0" fill="none" stroke="currentColor" strokeWidth="3" /></>,
   'secret-auction': <><rect x="34" y="26" width="52" height="36" rx="3" fill="#fbf3da" /><path d="M34 26l26 20 26-20" fill="none" stroke="#3a2a08" strokeWidth="2" /><circle cx="60" cy="46" r="8" fill="#c23a3a" /><circle cx="94" cy="62" r="8" /><circle cx="100" cy="52" r="8" opacity="0.6" /></>,
+  'two-truths': <>{[['✓', 22], ['✓', 40], ['✗', 58]].map(([mark, y], i) => <g key={i}><rect x="30" y={Number(y) - 7} width="46" height="6" opacity="0.4" /><text x="90" y={y} textAnchor="middle" fontSize="16" fontWeight="900">{mark}</text></g>)}</>,
+  'same-page': <><rect x="22" y="22" width="34" height="34" rx="10" /><rect x="64" y="22" width="34" height="34" rx="10" /><path d="M44 66h32" stroke="currentColor" strokeWidth="5" /></>,
+  'liars-dice': <><path d="M30 20h32l-5 44H35z" opacity="0.8" /><rect x="68" y="36" width="24" height="24" rx="5" /><circle cx="80" cy="48" r="4" fill="#4a2a17" /></>,
+  'wall-run': <>{grid(3, (r, c) => <rect x={34 + c * 18} y={14 + r * 18} width="15" height="15" rx="2" opacity="0.35" />)}<path d="M34 31h34M69 32v33" stroke="currentColor" strokeWidth="5" /><circle cx="59" cy="58" r="6" /></>,
+  'move-cards': <><rect x="36" y="12" width="36" height="54" rx="5" fill="#f6efe2" transform="rotate(-8 54 40)" /><rect x="60" y="14" width="36" height="54" rx="5" fill="#f6efe2" transform="rotate(8 78 40)" /><circle cx="78" cy="41" r="4" /><circle cx="70" cy="30" r="4" /><circle cx="88" cy="31" r="4" /></>,
+  bazaar: <><path d="M26 28l8-14h52l8 14z" /><path d="M32 28v38M88 28v38M30 54h60" stroke="currentColor" strokeWidth="4" /><circle cx="48" cy="46" r="7" /><circle cx="66" cy="46" r="7" fill="#d9a441" /></>,
+  'five-dice': <>{[0, 1, 2].map((i) => <rect key={i} x={24 + i * 26} y={24 + (i % 2) * 12} width="22" height="22" rx="5" />)}{[35, 61, 87].map((x, i) => <circle key={x} cx={x} cy={35 + (i % 2) * 12} r="4" fill="#19446b" />)}</>,
+  'gin-rummy': <>{[0, 1, 2, 3].map((i) => <rect key={i} x={36 + i * 11} y="20" width="24" height="38" rx="4" stroke="#123527" strokeWidth="2" transform={`rotate(${(i - 1.5) * 10} 60 70)`} />)}</>,
 };
 
 export function GameArt({ id, className }: { id: string; className?: string }) {

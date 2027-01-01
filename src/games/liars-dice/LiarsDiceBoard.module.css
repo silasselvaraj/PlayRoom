@@ -1,0 +1,14 @@
+/* Cups and bone dice by candlelight. */
+.tavern { width: min(100%, 28rem); margin-inline: auto; padding: 18px; border-radius: 22px; background: radial-gradient(circle at 50% 20%, #6b3f24, #2a170d); color: #ffe9c7; text-align: center; box-shadow: var(--shadow-lg); }
+.dice { display: flex; justify-content: center; gap: 6px; margin: 6px 0; font-size: 2.6rem; line-height: 1; }
+.reveal { padding: 6px; border-radius: 12px; background: rgb(0 0 0 / 30%); }
+.reveal .dice { font-size: 1.6rem; }
+.bid { font-size: 1.25rem; font-weight: 900; color: #ffc94a; }
+.controls { display: grid; gap: 8px; justify-items: center; }
+.controls input { width: 4.5rem; background: #fff; color: #2a170d; min-height: 2.5rem; margin-left: 8px; font: inherit; text-align: center; }
+.faces { display: flex; gap: 4px; }
+.faces button { width: 44px; height: 44px; border: 2px solid transparent; border-radius: 10px; background: #ffe9c7; color: #2a170d; font-size: 1.8rem; cursor: pointer; }
+.faces button[aria-pressed='true'] { border-color: #ff5a3c; background: #fff; }
+.actions { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.actions button { min-height: 3rem; padding: 0 20px; border: 0; border-radius: 999px; background: #ffc94a; color: #2a170d; font-weight: 900; cursor: pointer; }
+.actions button:disabled { opacity: 0.4; cursor: default; }

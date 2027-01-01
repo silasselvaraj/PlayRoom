@@ -176,3 +176,14 @@ for phases 3 to 5.
 - Nine Men's Morris, Ultimate Tic-Tac-Toe, Dominoes, Crazy Eights, Pig, Thin
   Ice, Lighthouse, Secret Auction (31 games in all).
 - Needs migration 4, then a function deploy, then the frontend.
+- Live check: all eight played to a win by the rules through the deployed
+  function (random moves, script), then opened and played between two browser
+  tabs, ending by resignation, with no console errors.
+
+## Eight more games (2027-01-01)
+- Two Truths and a Lie, Same Page?, Liar's Dice, Wall Run, Move Cards, Bazaar,
+  Five Dice, Gin Rummy (39 games, two players each).
+- Needs migration 5, then a function deploy, then the frontend.
+- The team games (Sketch & Guess, Bomb Squad, Mind Meld, Silent Count) have
+  engine and board files but are not registered, so they are not in the site or
+  the function. They would also need team-result handling before going live.

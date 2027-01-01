@@ -109,3 +109,8 @@ then deploy the function again and push the frontend:
 ```powershell
 npx supabase functions deploy match --project-ref iiczmzgzudfeaoonxeyq
 ```
+
+## 8. Add the eight bluffing, strategy and card games
+
+Run [`supabase/migrations/20270101000005_party_games.sql`](supabase/migrations/20270101000005_party_games.sql)
+in the SQL Editor, deploy the function, then push the frontend.

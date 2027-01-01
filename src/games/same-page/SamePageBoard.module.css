@@ -1,0 +1,10 @@
+/* A sunny quiz card. */
+.card { width: min(100%, 28rem); margin-inline: auto; padding: 18px; border-radius: 24px; background: linear-gradient(160deg, #ffb38a, #ff7f7f); color: #3b0d1a; text-align: center; box-shadow: var(--shadow-lg); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.row span { grid-column: 1 / -1; font-weight: 800; }
+.row button { min-height: 3rem; border: 3px solid transparent; border-radius: 14px; background: #fff5ee; color: inherit; font-weight: 800; cursor: pointer; }
+.row button[aria-pressed='true'] { border-color: #3b0d1a; background: #ffe27a; }
+.row button:disabled { cursor: default; opacity: 0.75; }
+.lock { min-height: 3rem; padding: 0 28px; border: 0; border-radius: 999px; background: #3b0d1a; color: #fff5ee; font-weight: 900; cursor: pointer; }
+.lock:disabled { opacity: 0.4; cursor: default; }
+.past { margin: 4px 0; font-size: 0.9rem; }

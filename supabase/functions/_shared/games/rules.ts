@@ -179,6 +179,49 @@ export const RULES: Record<string, string[]> = {
     "Both bid in secret from a purse of 100 coins. Both pay their bids; the higher bid takes the treasure. A tie wins nothing.",
     "Most treasure wins. If level, the player with more coins left wins.",
   ],
+  'two-truths': [
+    "Write three statements about yourself, one of them false, and mark the lie.",
+    "Your opponent picks which one is false: a point for them if right, for you if not.",
+    "Two turns each. Most points wins.",
+  ],
+  'same-page': [
+    "Each round shows a this-or-that. Answer it and predict your opponent’s answer.",
+    "A correct prediction scores a point. Eight rounds; most points wins.",
+  ],
+  'liars-dice': [
+    "Five hidden dice each. Take turns bidding how many of a face are showing across both hands.",
+    "Each bid must raise the count, or keep the count and raise the face. Ones are not wild.",
+    "Or call the last bid a lie: everything is revealed and whoever was wrong loses a die.",
+    "Lose all your dice and you lose.",
+  ],
+  'wall-run': [
+    "Race your piece to the far side of a 7×7 board.",
+    "On your turn, step one square, or place one of your six walls across two squares.",
+    "Next to your rival, you may move on to any open square beside them.",
+    "A wall may never shut off either player’s last route.",
+  ],
+  'move-cards': [
+    "Five pieces each on a 5×5 board, one of them the captain. Two movement cards in hand and one spare.",
+    "Move a piece as one of your cards shows, then swap that card with the spare. With no move, swap a card.",
+    "Take the enemy captain, or move your captain onto their captain’s starting square.",
+  ],
+  'bazaar': [
+    "Take one good from the market, or sell any number of one kind from your hand. Hands hold seven.",
+    "Each sale takes the best remaining price. Selling three or more at once pays a bonus.",
+    "The market closes when three goods have sold out their price lists, or the stalls run low. Most coins wins.",
+  ],
+  'five-dice': [
+    "Roll five dice up to three times, keeping any you like, then fill one line of your scorecard.",
+    "Thirteen lines each. Scoring 63 or more on ones to sixes earns a 35 bonus.",
+    "Highest total wins.",
+  ],
+  'gin-rummy': [
+    "Ten cards each. On your turn draw from the deck or the discard pile, then throw one away.",
+    "Build sets of a rank and runs in a suit. Aces are low.",
+    "Knock when your unmatched cards total ten or less. With none unmatched it is gin, worth a 25 bonus.",
+    "The other player may add cards to your melds. If they match or beat you, they score with a 25 bonus.",
+    "First to 50 points wins, or the leader after twelve hands.",
+  ],
 };
 
 for (const rules of Object.values(RULES)) rules.push(END);

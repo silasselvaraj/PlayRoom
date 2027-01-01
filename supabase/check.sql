@@ -21,7 +21,7 @@ with checks (name, expected, actual) as (
         and tablename in ('rooms', 'room_players', 'game_sessions', 'game_views'))),
     ('presence policies', 2,
       (select count(*) from pg_policies where schemaname = 'realtime' and policyname like 'room members%')),
-    ('games in catalogue', 31,
+    ('games in catalogue', 39,
       (select count(*) from public.game_catalog))
 )
 select name, expected, actual, expected = actual as ok from checks;

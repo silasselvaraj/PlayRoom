@@ -1,0 +1,17 @@
+/* A green-walled card parlour. */
+.parlour { width: min(100%, 34rem); margin-inline: auto; padding: 16px; border-radius: 22px; background: radial-gradient(circle at 50% 0, #2f7257, #123527); color: #eef8f1; text-align: center; box-shadow: var(--shadow-lg); }
+.last { padding: 2px 8px; border-radius: 12px; background: rgb(0 0 0 / 25%); font-size: 0.9rem; }
+.piles { display: flex; justify-content: center; gap: 20px; }
+.piles button { display: grid; justify-items: center; gap: 4px; border: 0; background: none; color: inherit; font-weight: 800; cursor: pointer; }
+.piles button:disabled { cursor: default; opacity: 0.7; }
+.card, .back { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; width: 46px; height: 68px; border-radius: 8px; background: #fffdf7; color: #17212e; box-shadow: 0 3px 8px rgb(0 0 0 / 35%); }
+.card span { font-size: 1.4rem; line-height: 1; }
+.back { background: repeating-linear-gradient(45deg, #7c2f2a 0 6px, #95403a 6px 12px); color: #fff; font-weight: 900; }
+.red { color: #c92f3b; }
+.group { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin-block: 4px; }
+.meld { display: inline-block; margin: 2px; padding: 0 4px; border-radius: 10px; background: rgb(255 214 107 / 25%); }
+.pick { padding: 0; border: 3px solid transparent; border-radius: 11px; background: none; cursor: pointer; }
+.pick:disabled { cursor: default; }
+.pick[aria-pressed='true'] { border-color: #ffd66b; transform: translateY(-6px); }
+.actions { display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
+.actions button { min-height: 3rem; padding: 0 22px; border: 0; border-radius: 999px; background: #ffd66b; color: #123527; font-weight: 900; cursor: pointer; }

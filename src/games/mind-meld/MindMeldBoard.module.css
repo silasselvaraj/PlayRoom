@@ -1,0 +1,8 @@
+/* Two minds drifting together. */
+.aura { width: min(100%, 26rem); margin-inline: auto; padding: 18px; border-radius: 26px; background: radial-gradient(circle at 25% 20%, #ff8fd8, transparent 55%), radial-gradient(circle at 75% 20%, #6fd3ff, transparent 55%), #241a4a; color: #fff; text-align: center; box-shadow: var(--shadow-lg); }
+.pair { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; }
+.pair span { padding: 10px 18px; border-radius: 999px; background: rgb(255 255 255 / 92%); color: #241a4a; font-size: 1.3rem; font-weight: 900; }
+.aura form { display: flex; gap: 8px; }
+.aura input { flex: 1; min-width: 0; min-height: 3rem; padding: 0 14px; border: 0; border-radius: 12px; font: inherit; }
+.aura button { min-height: 3rem; padding: 0 22px; border: 0; border-radius: 12px; background: #ffe066; color: #241a4a; font-weight: 900; cursor: pointer; }
+.aura button:disabled { opacity: 0.45; cursor: default; }

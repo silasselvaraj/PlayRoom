@@ -1,0 +1,13 @@
+/* A steel case and a dog-eared manual. */
+.bunker { width: min(100%, 28rem); margin-inline: auto; padding: 16px; border: 4px solid #f2b705; border-radius: 18px; background: #23272f; color: #eef0f3; text-align: center; box-shadow: var(--shadow-lg); }
+.serial { display: inline-block; padding: 4px 16px; border-radius: 6px; background: #0d0f12; color: #7dff9b; font-family: monospace; font-size: 1.4rem; }
+.wire { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin-bottom: 4px; padding: 0 12px; border: 0; border-radius: 8px; background: #8b93a1; font-weight: 900; cursor: pointer; }
+.wire span { flex: 1; height: 12px; border-radius: 6px; background: currentColor; }
+.wire:disabled { cursor: default; opacity: 0.75; }
+.wire.cut span { background: linear-gradient(90deg, currentColor 42%, transparent 42% 58%, currentColor 58%); }
+.keys { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.keys button { width: 58px; height: 58px; border: 0; border-bottom: 6px solid #6b7280; border-radius: 10px; background: #e5e7eb; color: #111; font-size: 1.8rem; cursor: pointer; }
+.keys button[aria-pressed='true'] { border-bottom-color: #22c55e; background: #bbf7d0; }
+.manual { padding: 4px 14px 12px; border-radius: 10px; background: #f7f0dc; color: #2b2416; text-align: left; }
+.manual li { margin-bottom: 6px; }
+.order { font-size: 1.8rem; text-align: center; white-space: pre-wrap; }

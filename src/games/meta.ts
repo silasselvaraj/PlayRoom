@@ -50,6 +50,14 @@ export const GAME_META: Record<string, GameMeta> = {
   'thin-ice': game('Thin Ice', 'original', 'Medium', 5, ['#0f3554', '#c5ecfb'], 'Step, crack a tile, and leave your rival nowhere to stand.'),
   lighthouse: game('Lighthouse', 'original', 'Medium', 8, ['#1c2745', '#ffe08a'], 'Sweep beams through the fog and pin down three hidden boats.'),
   'secret-auction': game('Secret Auction', 'original', 'Medium', 6, ['#123b33', '#d9b45a'], 'Sealed bids, one purse, nine treasures.'),
+  'two-truths': game('Two Truths and a Lie', 'classic', 'Easy', 8, ['#fffbe8', '#9b2c2c'], 'How well can you fool your friend?'),
+  'same-page': game('Same Page?', 'original', 'Easy', 5, ['#ff7f7f', '#3b0d1a'], 'Answer, then predict what they answered.'),
+  'liars-dice': game("Liar's Dice", 'classic', 'Medium', 10, ['#4a2a17', '#ffe9c7'], 'Bid on hidden dice, and call the bluff.'),
+  'wall-run': game('Wall Run', 'original', 'Medium', 8, ['#1f4d34', '#ffd66b'], 'Race across, and wall your rival into the long way round.'),
+  'move-cards': game('Move Cards', 'original', 'Hard', 10, ['#2d2a32', '#ff8a3d'], 'A tiny duel where the card you use goes to the spare.'),
+  bazaar: game('Bazaar', 'original', 'Medium', 10, ['#f3dfb4', '#b8432f'], 'Gather goods and sell before prices fall.'),
+  'five-dice': game('Five Dice', 'classic', 'Easy', 12, ['#19446b', '#ffc94a'], 'Three rolls, thirteen lines, one scorecard each.'),
+  'gin-rummy': game('Gin Rummy', 'classic', 'Medium', 15, ['#123527', '#fffdf7'], 'Build sets and runs, then knock at the right moment.'),
 };
 
 export const FEATURED = ['hex-clash', 'memory-heist', 'chess'];

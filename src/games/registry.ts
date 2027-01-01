@@ -102,4 +102,28 @@ export const GAME_UIS: Record<string, GameUi> = {
   'secret-auction': {
     Board: lazy(() => import('./secret-auction/SecretAuctionBoard')),
   },
+  'two-truths': {
+    Board: lazy(() => import('./two-truths/TwoTruthsBoard')),
+  },
+  'same-page': {
+    Board: lazy(() => import('./same-page/SamePageBoard')),
+  },
+  'liars-dice': {
+    Board: lazy(() => import('./liars-dice/LiarsDiceBoard')),
+  },
+  'wall-run': {
+    Board: lazy(() => import('./wall-run/WallRunBoard')),
+  },
+  'move-cards': {
+    Board: lazy(() => import('./move-cards/MoveCardsBoard')),
+  },
+  'bazaar': {
+    Board: lazy(() => import('./bazaar/BazaarBoard')),
+  },
+  'five-dice': {
+    Board: lazy(() => import('./five-dice/FiveDiceBoard')),
+  },
+  'gin-rummy': {
+    Board: lazy(() => import('./gin-rummy/GinRummyBoard')),
+  },
 };

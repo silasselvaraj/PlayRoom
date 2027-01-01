@@ -1,0 +1,8 @@
+/* A painter's studio. */
+.studio { width: min(100%, 28rem); margin-inline: auto; padding: 16px; border-radius: 22px; background: #3d348b; color: #fff; text-align: center; box-shadow: var(--shadow-lg); }
+.canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 14px; background: #fffef8; fill: none; stroke: #22223b; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; touch-action: none; cursor: crosshair; }
+.studio form { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.studio input { flex: 1; min-width: 8rem; min-height: 2.75rem; padding: 0 12px; border: 0; border-radius: 10px; font: inherit; }
+.action { margin-top: 8px; min-height: 2.75rem; padding: 0 20px; border: 0; border-radius: 999px; background: #ffd166; color: #22223b; font-weight: 900; cursor: pointer; }
+.studio form .action { margin-top: 0; }
+.action:disabled { opacity: 0.4; cursor: default; }

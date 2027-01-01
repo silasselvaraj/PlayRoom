@@ -47,6 +47,14 @@ function candidates(id: string, state: any, view: any): unknown[] {
     case 'thin-ice': return view.steps.flatMap((to: number) => range(49).map((crack) => ({ to, crack })));
     case 'lighthouse': return [{ type: 'hide', cells: [0, 7, 14] }, ...range(36).map((cell) => ({ type: 'guess', cell })), ...['row', 'column'].flatMap((axis) => range(6).map((index) => ({ type: 'beam', axis, index })))];
     case 'secret-auction': return range(101).map((bid) => ({ round: view.round, bid }));
+    case 'two-truths': return [{ type: 'write', statements: ['a', 'b', 'c'], lie: 1 }, ...range(3).map((index) => ({ type: 'pick', index }))];
+    case 'same-page': return range(4).map((i) => ({ round: view.round, mine: i % 2, guess: i >> 1 }));
+    case 'liars-dice': return [{ type: 'call' }, ...range(10).flatMap((n) => range(6).map((f) => ({ type: 'bid', count: n + 1, face: f + 1 })))];
+    case 'wall-run': return [...view.steps.map((to: number) => ({ type: 'step', to })), ...view.sites.map((w: any) => ({ type: 'wall', ...w }))];
+    case 'move-cards': return view.legal;
+    case 'bazaar': return [...range(5).map((index) => ({ type: 'take', index })), ...range(5).flatMap((good) => range(7).map((n) => ({ type: 'sell', good, count: n + 1 })))];
+    case 'five-dice': return [{ type: 'roll', hold: [true, false, true, false, false] }, ...range(13).map((category) => ({ type: 'score', category }))];
+    case 'gin-rummy': return [{ type: 'draw', from: 'stock' }, { type: 'draw', from: 'pile' }, ...view.discards.map((card: number) => ({ type: 'discard', card, knock: false })), ...view.knocks.map((card: number) => ({ type: 'discard', card, knock: true }))];
     default: throw new Error(`no candidates for ${id}`);
   }
 }
@@ -81,7 +89,7 @@ const ids = Object.keys(ENGINES);
 
 describe('every game', () => {
   it('has an engine, an interface, rules and a library entry', () => {
-    expect(ids).toHaveLength(31);
+    expect(ids).toHaveLength(39);
     for (const registry of [GAME_UIS, RULES, GAME_META]) expect(Object.keys(registry).sort()).toEqual([...ids].sort());
   });
 

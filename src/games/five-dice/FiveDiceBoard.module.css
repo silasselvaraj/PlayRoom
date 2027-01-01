@@ -1,0 +1,13 @@
+/* A scorepad on blue baize. */
+.table { width: min(100%, 26rem); margin-inline: auto; padding: 14px; border-radius: 20px; background: #19446b; color: #fff; text-align: center; box-shadow: var(--shadow-lg); }
+.dice { display: flex; justify-content: center; gap: 6px; }
+.dice button { width: 56px; height: 56px; padding: 0; border: 3px solid transparent; border-radius: 12px; background: #fff; color: #10263d; font-size: 2.8rem; line-height: 1; cursor: pointer; }
+.dice button[aria-pressed='true'] { border-color: #ffc94a; background: #ffe9ad; transform: translateY(-5px); }
+.dice button:disabled { cursor: default; }
+.roll { margin-block: 10px; min-height: 3rem; padding: 0 26px; border: 0; border-radius: 999px; background: #ffc94a; color: #10263d; font-weight: 900; cursor: pointer; }
+.roll:disabled { opacity: 0.4; cursor: default; }
+.table table { width: 100%; border-collapse: collapse; background: #fffdf6; color: #10263d; border-radius: 10px; overflow: hidden; }
+.table th, .table td { padding: 2px 6px; border-bottom: 1px solid #d9d2bf; text-align: center; }
+.table th[scope='row'] { text-align: left; font-weight: 700; }
+.table td button { min-width: 3rem; min-height: 2rem; border: 1px solid #19446b; border-radius: 8px; background: #e7f1fb; color: inherit; font-weight: 800; cursor: pointer; }
+.table td button:disabled { border-color: transparent; background: none; cursor: default; }

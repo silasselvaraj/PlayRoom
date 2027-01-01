@@ -30,6 +30,14 @@ import { pig } from './pig.ts';
 import { thinIce } from './thin-ice.ts';
 import { lighthouse } from './lighthouse.ts';
 import { secretAuction } from './secret-auction.ts';
+import { twoTruths } from './two-truths.ts';
+import { samePage } from './same-page.ts';
+import { liarsDice } from './liars-dice.ts';
+import { wallRun } from './wall-run.ts';
+import { moveCards } from './move-cards.ts';
+import { bazaar } from './bazaar.ts';
+import { fiveDice } from './five-dice.ts';
+import { ginRummy } from './gin-rummy.ts';
 
 // The server stores state as JSON, so engines are held with erased types here.
 export type AnyEngine = GameEngine<unknown, unknown, unknown>;
@@ -67,5 +75,13 @@ export const ENGINES: Record<string, AnyEngine> = Object.fromEntries(
     thinIce,
     lighthouse,
     secretAuction,
+    twoTruths,
+    samePage,
+    liarsDice,
+    wallRun,
+    moveCards,
+    bazaar,
+    fiveDice,
+    ginRummy,
   ].map((engine) => [engine.id, engine as unknown as AnyEngine]),
 );

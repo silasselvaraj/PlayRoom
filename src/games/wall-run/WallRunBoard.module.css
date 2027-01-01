@@ -1,0 +1,14 @@
+/* A hedge maze seen from above. */
+.garden { width: min(100%, 28rem); margin-inline: auto; padding: 14px; border-radius: 20px; background: #1f4d34; color: #eaf7e4; text-align: center; box-shadow: var(--shadow-lg); }
+.tools { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+.tools button { min-height: 2.75rem; padding: 0 18px; border: 0; border-radius: 999px; background: #3c7a56; color: #fff; font-weight: 800; cursor: pointer; }
+.tools button[aria-pressed='true'] { background: #ffd66b; color: #1f2d14; }
+.board { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); }
+.cell { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0; border: 3px solid #1f4d34; border-radius: 10px; background: #cfe8b8; }
+.cell:not(:disabled) { cursor: pointer; }
+.step { background: #fff2a8; }
+.me, .them { width: 62%; aspect-ratio: 1; border-radius: 50%; border: 3px solid #fff; }
+.me { background: #e4572e; }
+.them { background: #2e4a9e; }
+.wall { position: absolute; border-radius: 4px; background: #7a4a24; box-shadow: 0 2px 4px rgb(0 0 0 / 50%); }
+.site { position: absolute; width: 26px; height: 26px; padding: 0; transform: translate(-50%, -50%); border: 3px solid #7a4a24; border-radius: 50%; background: #ffd66b; cursor: pointer; }
