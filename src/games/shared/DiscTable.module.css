@@ -1,4 +1,4 @@
-.table { display: block; width: 100%; max-height: 72vh; touch-action: none; user-select: none; cursor: crosshair; border-radius: 14px; }
+.table { display: block; width: 100%; max-height: max(20rem, calc(100dvh - 13rem)); touch-action: none; user-select: none; cursor: crosshair; border-radius: 14px; }
 .ring { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 7 7; opacity: 0.75; }
 .picked { stroke: #ffe14d; stroke-dasharray: none; opacity: 1; }
 .number { fill: #111; font-weight: 900; paint-order: stroke; stroke: #fff; stroke-width: 5; pointer-events: none; }

@@ -196,3 +196,8 @@ project, and started and synced in two browser tabs.
   the browser replays it with the same code (42 games).
 - Simplified rules: carrom fouls return coins; pool has no spin or called shots.
 - Needs migration 6, then a function deploy, then the frontend.
+
+Live check (2027-01-02): all three played to a finish by script against the real
+project, with server and local results identical, and the opponent's replay seen
+in a second tab. Fixed afterwards: on short screens the table ran off the bottom,
+and a shrunken table read drags in the wrong place. Needs a frontend push only.

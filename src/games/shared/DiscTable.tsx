@@ -1,11 +1,11 @@
 // The table for the flicking games: drag a piece back and let go. After each
 // shot the same simulation the server ran is played out on screen.
-import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { simulate, type Shot, type Spot, type Table } from '../../../supabase/functions/_shared/games/discs.ts';
 import styles from './DiscTable.module.css';
 
 /** Drag distance, in table units, that gives full power. */
-const FULL_PULL = 170;
+const FULL_PULL = 140;
 
 export interface Look {
   fill: string;
@@ -71,12 +71,17 @@ export function DiscTable({ table, spots, replay, shots, look, movable, onShoot,
   const [angle, setAngle] = useState(0);
   const [power, setPower] = useState(60);
 
+  // Bring the whole table on screen, since dragging on it does not scroll.
+  const svg = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    svg.current?.parentElement?.scrollIntoView?.({ block: 'start' });
+  }, []);
+
   const disc = chosen !== null && able.includes(chosen) ? chosen : (able[0] ?? null);
 
   const point = (e: PointerEvent<SVGSVGElement>) => {
-    const box = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - box.left) / box.width) * (width + pad * 2) - pad;
-    const y = ((e.clientY - box.top) / box.height) * (height + pad * 2) - pad;
+    // The screen matrix allows for the margins left when the table is shrunk to fit.
+    const { x, y } = new DOMPoint(e.clientX, e.clientY).matrixTransform(e.currentTarget.getScreenCTM()!.inverse());
     return flip ? { x: width - x, y: height - y } : { x, y };
   };
 
@@ -94,6 +99,7 @@ export function DiscTable({ table, spots, replay, shots, look, movable, onShoot,
   return (
     <>
       <svg
+        ref={svg}
         className={styles.table}
         viewBox={`${-pad} ${-pad} ${width + pad * 2} ${height + pad * 2}`}
         role="group"
